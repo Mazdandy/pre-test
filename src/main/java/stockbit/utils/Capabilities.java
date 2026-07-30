@@ -95,7 +95,7 @@ public class Capabilities {
     options.addArguments("--no-sandbox");
     options.addArguments("--disable-dev-shm-usage");
     options.addArguments("--disable-gpu");
-    options.addArguments("--remote-debugging-port=0");
+    options.addArguments("--remote-debugging-port=9222");
 
     if (isSetToHeadless()) {
       options.addArguments("--headless=new");

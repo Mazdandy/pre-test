@@ -2,6 +2,7 @@ package stockbit.base;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import stockbit.utils.Utils;
 import stockbit.webdriver.WebDriverInstance;
 
 public class Base {
@@ -54,6 +55,17 @@ public class Base {
         throw new AssertionError(String.format("Expected: %s, Actual: %s", text, actualText));
       }
     }
+  }
+
+  public void waitElement(By element) throws InterruptedException {
+    int existency;
+    do {
+      existency = getDriver().findElements(element).size();
+      Utils.staticWait(1000);
+    }while (existency==0);
+  }
+  public void changeFrame(String frameName){
+    getDriver().switchTo().frame(frameName);
   }
 
   // TODO: Your next logic for interaction with element locators
